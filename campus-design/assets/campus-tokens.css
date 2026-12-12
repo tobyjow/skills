@@ -1,17 +1,36 @@
 /* ==========================================================================
-   Campus Design System - Pure CSS Variables (Web & Mobile Modes)
-   Pruned & RGB-driven. For Tailwind CSS v4 projects, import campus-tailwind.css.
+   Campus Design System - RGB-Driven CSS Variables
+   Flexible Color Style Presets + Platform Modes (Web / Mobile) + Dark Surface
+   For Tailwind CSS v4 projects, import campus-tailwind.css instead.
    ========================================================================== */
 
 :root,
 [data-campus-mode="web"] {
-  --campus-primary-rgb: 0, 86, 193;
-  --campus-primary: #0056c1;
-  --campus-primary-hover: #0064db;
-  --campus-primary-light: #0f76f0;
+  /* 1. Brand Hue Anchor (Override these 4 tokens for any custom institution color) */
+  /* Default Preset: Academic Navy — calm, trustworthy, balanced for large banners */
+  --campus-primary-rgb: 41, 90, 188;
+  --campus-primary: #295abc;
+  --campus-primary-hover: #204692;
+  --campus-primary-light: #59a4ff;
 
-  --campus-grad-sidebar: linear-gradient(to bottom, #0f76f0 0%, #0064db 100%);
-  --campus-grad-banner: linear-gradient(to right, #0056c1 0%, #0f76f0 100%);
+  /* Derived Alpha Ramp (auto-updates from --campus-primary-rgb) */
+  --campus-primary-05: rgba(var(--campus-primary-rgb), 0.05);
+  --campus-primary-08: rgba(var(--campus-primary-rgb), 0.08);
+  --campus-primary-10: rgba(var(--campus-primary-rgb), 0.1);
+  --campus-primary-15: rgba(var(--campus-primary-rgb), 0.15);
+  --campus-primary-20: rgba(var(--campus-primary-rgb), 0.2);
+
+  /* Derived Gradients */
+  --campus-grad-sidebar: linear-gradient(
+    to bottom,
+    var(--campus-primary-light) 0%,
+    var(--campus-primary) 100%
+  );
+  --campus-grad-banner: linear-gradient(
+    to right,
+    var(--campus-primary) 0%,
+    var(--campus-primary-light) 100%
+  );
   --campus-grad-banner-soft: linear-gradient(
     to right,
     rgba(var(--campus-primary-rgb), 0.1) 0%,
@@ -23,13 +42,9 @@
     rgba(var(--campus-primary-rgb), 0.02) 100%
   );
 
-  --campus-primary-05: rgba(var(--campus-primary-rgb), 0.05);
-  --campus-primary-08: rgba(var(--campus-primary-rgb), 0.08);
-  --campus-primary-10: rgba(var(--campus-primary-rgb), 0.1);
-  --campus-primary-15: rgba(var(--campus-primary-rgb), 0.15);
-  --campus-primary-20: rgba(var(--campus-primary-rgb), 0.2);
-
-  --campus-bg-page: #f2f5f9;
+  /* 2. Cool-Tinted Neutrals (Never harsh pure black or muddy gray) */
+  --campus-bg-page: #f6f8fd;
+  --campus-bg-band: #f6f8fd;
   --campus-bg-atmosphere:
     radial-gradient(ellipse 65% 260px at 50% 0%, rgba(var(--campus-primary-rgb), 0.09), transparent 72%),
     var(--campus-bg-page);
@@ -42,7 +57,11 @@
   --campus-text-inverse: #ffffff;
 
   --campus-border: #dbdfe8;
-  --campus-border-light: #e5e5e5;
+  --campus-border-light: #e5e8ef;
+
+  /* 3. Restrained Secondary & Semantic Accents */
+  --campus-accent-warm: #ec9b75;
+  --campus-accent-warm-soft: rgba(236, 155, 117, 0.14);
 
   --campus-success: #2baa3f;
   --campus-success-soft: rgba(43, 170, 63, 0.1);
@@ -50,23 +69,37 @@
   --campus-warning-soft: rgba(243, 152, 0, 0.12);
   --campus-danger: #fc4f54;
   --campus-danger-soft: rgba(252, 79, 84, 0.1);
+  --campus-info: #0891b2;
+  --campus-info-soft: rgba(8, 145, 178, 0.1);
 
+  /* 4. Categorical Data Visualization Palette (Light Dashboards) */
+  --campus-chart-1: #277cd5;
+  --campus-chart-2: #1a979b;
+  --campus-chart-3: #f19716;
+  --campus-chart-4: #e9611d;
+  --campus-chart-5: #2baa3f;
+  --campus-chart-6: #5f1f84;
+
+  /* 5. Typography */
   --campus-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --campus-font-num: "DIN Alternate", "DINAlternateBold", "Helvetica Neue",
     "SF Pro Display", var(--campus-font-sans);
 
+  /* 6. Radii */
   --campus-radius-xs: 4px;
   --campus-radius-sm: 6px;
   --campus-radius-md: 10px;
   --campus-radius-lg: 16px;
   --campus-radius-pill: 999px;
 
+  /* 7. Primary-Tinted Elevation (Never muddy black shadows) */
   --campus-shadow-sm: 0 2px 6px 0 rgba(var(--campus-primary-rgb), 0.04);
   --campus-shadow-card: 0 3px 16px 0 rgba(var(--campus-primary-rgb), 0.06);
   --campus-shadow-hover: 0 10px 20px 0 rgba(var(--campus-primary-rgb), 0.14);
   --campus-shadow-nav: 3px 0 10px 5px rgba(var(--campus-primary-rgb), 0.05);
 
+  /* 8. Layout Rhythm */
   --campus-header-height: 62px;
   --campus-header-tall: 86px;
   --campus-sidebar-width: 200px;
@@ -76,15 +109,41 @@
   --campus-gap: 20px;
 }
 
+/* Optional Built-in Palette Presets (Set on <html> alongside data-campus-mode) */
+[data-campus-palette="institutional"] {
+  --campus-primary-rgb: 0, 86, 193;
+  --campus-primary: #0056c1;
+  --campus-primary-hover: #0064db;
+  --campus-primary-light: #0f76f0;
+  --campus-bg-page: #f2f5f9;
+  --campus-bg-band: #f2f5f9;
+}
+
+[data-campus-palette="slate"] {
+  --campus-primary-rgb: 37, 99, 235;
+  --campus-primary: #2563eb;
+  --campus-primary-hover: #1d4ed8;
+  --campus-primary-light: #60a5fa;
+  --campus-bg-page: #f8fafc;
+  --campus-bg-band: #edf4ff;
+  --campus-text-primary: #14213d;
+  --campus-text-secondary: #475569;
+  --campus-border: #dbe4f0;
+}
+
+/* Mobile H5 Platform Mode */
 [data-campus-mode="mobile"] {
   --campus-primary-rgb: 0, 103, 192;
   --campus-primary: #0067c0;
   --campus-primary-hover: #0056c1;
+  --campus-primary-light: #3b96e8;
   --campus-bg-page: #f2f7f9;
+  --campus-bg-band: #f2f7f9;
   --campus-header-height: 50px;
   --campus-gap: 12px;
 }
 
+/* Optional Dark Big-Screen Modifier (1920x1080 Data Cockpits) */
 [data-campus-surface="dark"] {
   --campus-primary-rgb: 4, 196, 230;
   --campus-primary: #04c4e6;
@@ -93,15 +152,19 @@
   --campus-grad-sidebar: linear-gradient(to bottom, #0d235c 0%, #06133a 100%);
   --campus-grad-banner: linear-gradient(to right, #0e3a78 0%, #082052 100%);
   --campus-bg-page: #06133a;
+  --campus-bg-band: #091b4c;
   --campus-bg-surface: rgba(13, 35, 92, 0.65);
   --campus-text-primary: #ffffff;
   --campus-text-secondary: #d5f2ff;
   --campus-text-muted: #99e0fd;
   --campus-border: rgba(153, 224, 253, 0.25);
   --campus-border-light: rgba(153, 224, 253, 0.14);
-  --campus-dark-gold: #ffc057;
-  --campus-dark-violet: #937eff;
-  --campus-dark-coral: #f78a8a;
+  --campus-chart-1: #04c4e6;
+  --campus-chart-2: #ffc057;
+  --campus-chart-3: #937eff;
+  --campus-chart-4: #f78a8a;
+  --campus-chart-5: #4fbae8;
+  --campus-chart-6: #dab3ff;
 }
 
 /* Fallback Utility Classes (when not using Tailwind CSS) */
