@@ -6,6 +6,8 @@
 @import "./campus-tokens.css";
 
 @theme {
+  --color-campus-on-primary: var(--campus-on-primary);
+  --color-campus-on-banner: var(--campus-on-banner);
   --color-campus-primary: var(--campus-primary);
   --color-campus-hover: var(--campus-primary-hover);
   --color-campus-light: var(--campus-primary-light);
@@ -27,22 +29,33 @@
   --color-campus-accent-warm: var(--campus-accent-warm);
   --color-campus-accent-warm-soft: var(--campus-accent-warm-soft);
   --color-campus-success: var(--campus-success);
+  --color-campus-success-ink: var(--campus-success-ink);
   --color-campus-success-soft: var(--campus-success-soft);
   --color-campus-warning: var(--campus-warning);
+  --color-campus-warning-ink: var(--campus-warning-ink);
   --color-campus-warning-soft: var(--campus-warning-soft);
   --color-campus-danger: var(--campus-danger);
+  --color-campus-danger-ink: var(--campus-danger-ink);
   --color-campus-danger-soft: var(--campus-danger-soft);
   --color-campus-info: var(--campus-info);
+  --color-campus-info-ink: var(--campus-info-ink);
   --color-campus-info-soft: var(--campus-info-soft);
 
-  --radius-campus-sm: 6px;
-  --radius-campus-md: 10px;
-  --radius-campus-lg: 16px;
+  --radius-campus-sm: var(--campus-radius-sm);
+  --radius-campus-md: var(--campus-radius-md);
+  --radius-campus-lg: var(--campus-radius-lg);
 
   --shadow-campus-sm: var(--campus-shadow-sm);
   --shadow-campus-card: var(--campus-shadow-card);
   --shadow-campus-hover: var(--campus-shadow-hover);
   --shadow-campus-nav: var(--campus-shadow-nav);
+
+  --color-campus-chart-1: var(--campus-chart-1);
+  --color-campus-chart-2: var(--campus-chart-2);
+  --color-campus-chart-3: var(--campus-chart-3);
+  --color-campus-chart-4: var(--campus-chart-4);
+  --color-campus-chart-5: var(--campus-chart-5);
+  --color-campus-chart-6: var(--campus-chart-6);
 
   --font-campus-sans: var(--campus-font-sans);
   --font-campus-num: var(--campus-font-num);

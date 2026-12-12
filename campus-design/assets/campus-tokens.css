@@ -1,11 +1,10 @@
 /* ==========================================================================
    Campus Design System - RGB-Driven CSS Variables
    Flexible Color Style Presets + Platform Modes (Web / Mobile) + Dark Surface
-   For Tailwind CSS v4 projects, import campus-tailwind.css instead.
+   Tailwind v4: import campus-tailwind.css; plain CSS: use this file directly.
    ========================================================================== */
 
-:root,
-[data-campus-mode="web"] {
+:root {
   /* 1. Brand Hue Anchor (Override these 4 tokens for any custom institution color) */
   /* Default Preset: Academic Navy — calm, trustworthy, balanced for large banners */
   --campus-primary-rgb: 41, 90, 188;
@@ -20,16 +19,23 @@
   --campus-primary-15: rgba(var(--campus-primary-rgb), 0.15);
   --campus-primary-20: rgba(var(--campus-primary-rgb), 0.2);
 
+  /* Foreground pairs for text on filled controls and brand gradients. */
+  --campus-on-primary: #ffffff;
+  --campus-on-banner: #ffffff;
+  --campus-brand-shade: #14213d;
+  --campus-banner-start: color-mix(in srgb, var(--campus-primary) 80%, var(--campus-brand-shade));
+  --campus-banner-end: color-mix(in srgb, var(--campus-primary-light) 55%, var(--campus-brand-shade));
+
   /* Derived Gradients */
   --campus-grad-sidebar: linear-gradient(
     to bottom,
-    var(--campus-primary-light) 0%,
-    var(--campus-primary) 100%
+    var(--campus-banner-end) 0%,
+    var(--campus-banner-start) 100%
   );
   --campus-grad-banner: linear-gradient(
     to right,
-    var(--campus-primary) 0%,
-    var(--campus-primary-light) 100%
+    var(--campus-banner-start) 0%,
+    var(--campus-banner-end) 100%
   );
   --campus-grad-banner-soft: linear-gradient(
     to right,
@@ -53,7 +59,7 @@
 
   --campus-text-primary: #333333;
   --campus-text-secondary: #666666;
-  --campus-text-muted: #999999;
+  --campus-text-muted: #626f82;
   --campus-text-inverse: #ffffff;
 
   --campus-border: #dbdfe8;
@@ -64,12 +70,16 @@
   --campus-accent-warm-soft: rgba(236, 155, 117, 0.14);
 
   --campus-success: #2baa3f;
+  --campus-success-ink: #176331;
   --campus-success-soft: rgba(43, 170, 63, 0.1);
   --campus-warning: #f39800;
+  --campus-warning-ink: #784500;
   --campus-warning-soft: rgba(243, 152, 0, 0.12);
   --campus-danger: #fc4f54;
+  --campus-danger-ink: #ab242c;
   --campus-danger-soft: rgba(252, 79, 84, 0.1);
   --campus-info: #0891b2;
+  --campus-info-ink: #075369;
   --campus-info-soft: rgba(8, 145, 178, 0.1);
 
   /* 4. Categorical Data Visualization Palette (Light Dashboards) */
@@ -110,16 +120,16 @@
 }
 
 /* Optional Built-in Palette Presets (Set on <html> alongside data-campus-mode) */
-[data-campus-palette="institutional"] {
+:root:where([data-campus-palette="institutional"]) {
   --campus-primary-rgb: 0, 86, 193;
   --campus-primary: #0056c1;
-  --campus-primary-hover: #0064db;
+  --campus-primary-hover: #004aab;
   --campus-primary-light: #0f76f0;
   --campus-bg-page: #f2f5f9;
   --campus-bg-band: #f2f5f9;
 }
 
-[data-campus-palette="slate"] {
+:root:where([data-campus-palette="slate"]) {
   --campus-primary-rgb: 37, 99, 235;
   --campus-primary: #2563eb;
   --campus-primary-hover: #1d4ed8;
@@ -131,24 +141,32 @@
   --campus-border: #dbe4f0;
 }
 
-/* Mobile H5 Platform Mode */
-[data-campus-mode="mobile"] {
+/* Mobile sets layout; an explicit palette takes priority over its default colors. */
+:root:where([data-campus-mode="mobile"]) {
+  --campus-header-height: 50px;
+  --campus-gap: 12px;
+}
+
+:root:where([data-campus-mode="mobile"]:not([data-campus-palette])) {
   --campus-primary-rgb: 0, 103, 192;
   --campus-primary: #0067c0;
   --campus-primary-hover: #0056c1;
   --campus-primary-light: #3b96e8;
   --campus-bg-page: #f2f7f9;
   --campus-bg-band: #f2f7f9;
-  --campus-header-height: 50px;
-  --campus-gap: 12px;
 }
 
 /* Optional Dark Big-Screen Modifier (1920x1080 Data Cockpits) */
-[data-campus-surface="dark"] {
+:root:where([data-campus-mode="web"][data-campus-surface="dark"]) {
   --campus-primary-rgb: 4, 196, 230;
   --campus-primary: #04c4e6;
   --campus-primary-hover: #4fbae8;
   --campus-primary-light: #99e0fd;
+  --campus-on-primary: #06133a;
+  --campus-success-ink: #9af3ad;
+  --campus-warning-ink: #ffd681;
+  --campus-danger-ink: #ffc1c5;
+  --campus-info-ink: #9fe9f6;
   --campus-grad-sidebar: linear-gradient(to bottom, #0d235c 0%, #06133a 100%);
   --campus-grad-banner: linear-gradient(to right, #0e3a78 0%, #082052 100%);
   --campus-bg-page: #06133a;

@@ -1,37 +1,56 @@
-# Layout Archetypes & Framework Integration (Tailwind CSS v4)
+# Layouts and frameworks
 
-When a project uses a UI component library, prefer **UI library components + Tailwind CSS v4** for controls (forms, tables, dialogs, tabs) and fall back to **semantic HTML + Tailwind CSS v4** only for custom layout shells or patterns not covered by the library.
+## Source map
 
-## 1. Tailwind CSS v4 Entry & Palette Switching
+Paths are relative to the original 静态页面 collection. These are representative
+evidence, not runtime dependencies; the Skill works without the original files.
+Third-party demos, repeated exports and placeholder content are not design standards.
+For shortened paths marked with …, look up the named file in the listed project.
 
-Import `campus-tokens.css` and `campus-tailwind.css` right after Tailwind v4 in your main stylesheet:
+| Original page or style | Pattern to reuse | What not to copy as a requirement |
+| --- | --- | --- |
+| `datares-before-login/resource/html/before-login-1.html` and `datares-hust/resource/html_hust/homepage-login.html` | Prominent portal hero/entry, alternating content bands and readable blue family | Fixed hero height, school brand or ornamental header treatment |
+| `datares-hust/resource/html_hust/data-dir-step-1.html` and `华中科技大学网信故障处置流程-优化版2-0518/index.html` | Separate wizard progress from current actions; use numbered instructions, severity and ownership labels | Particular step count, colors or institutional process |
+| `datares-hust/resource/html_hust/login.html` and `华中大-审计首页-2025-11-04/…/home-hust-sj-1.html` | Distinct sign-in form and role-specific workspace; keep identity and primary action easy to find | A split login or sidebar on every page |
+| `华中科技大学-手机版-V7版-页面模板-2022-03-14/…/h5/teach/服务首页.html` and `…/resource/css/h5/module/home/home.css` | Group short service shortcuts, with three entries per row in the source | Exact tile width, fixed-height boxes and desktop controls squeezed onto mobile |
+| `数据看板-体育学院-2025-08-22/…/onepage-home-tyxy.html` | Light report with grouped KPI/chart panels and section navigation | Full-page decorative imagery or one universal chart grid |
+| `华中大-干部大数据-2025-09-28（数据校准）/…/hust-datascreen1920-1.html` and `resource/css/data-screen/hust-datascreen-gbdsj.css` in that project | 1920-wide cockpit with a 39% center and roughly 30.5% on each side; cyan and gold chart accents | Fixed pixel dimensions for everyday dashboards or using chart accents for body text |
+
+## Theme setup
 
 ```css
 @import "tailwindcss";
-@import "./assets/campus-tokens.css";
 @import "./assets/campus-tailwind.css";
 ```
 
-Set platform mode and optional palette/surface attributes on the root `<html>` element so all derived alpha tints, gradients, and tinted shadows stay in sync:
+The second import loads the base tokens. For plain CSS, import only
+`campus-tokens.css`. Keep both files together if copying the Tailwind entry. A plain-CSS component
+can use the same roles without Tailwind:
 
-```html
-<!-- Default Academic Navy Web Portal -->
-<html lang="zh-CN" data-campus-mode="web">
-
-<!-- Institutional Blue Admin Console -->
-<html lang="zh-CN" data-campus-mode="web" data-campus-palette="institutional">
-
-<!-- Modern Slate-Blue Process / Guide Page -->
-<html lang="zh-CN" data-campus-mode="web" data-campus-palette="slate">
-
-<!-- Mobile H5 Service Page -->
-<html lang="zh-CN" data-campus-mode="mobile">
-
-<!-- Dark 1920x1080 Data Cockpit -->
-<html lang="zh-CN" data-campus-mode="web" data-campus-surface="dark">
+```css
+.campus-primary-button {
+  color: var(--campus-on-primary);
+  background: var(--campus-primary);
+}
+.campus-primary-button:hover {
+  background: var(--campus-primary-hover);
+}
 ```
 
-To adapt to a custom institution brand color (e.g. crimson, forest green, or deep teal), override only the 4 primary anchor tokens on `:root`:
+| HTML attributes | Brand | Layout |
+| --- | --- | --- |
+| No attributes, or `data-campus-mode="web"` | Academic Navy | Web |
+| `data-campus-mode="mobile"` | Mobile blue | Mobile |
+| `data-campus-mode="mobile" data-campus-palette="institutional"` | Institutional Blue | Mobile |
+| `data-campus-mode="mobile" data-campus-palette="slate"` | Slate Blue | Mobile |
+| Explicit `data-campus-palette="academic"` | Academic Navy, even on mobile | Selected mode |
+| `data-campus-mode="web" data-campus-surface="dark"` | Cockpit colors take priority over the palette | Web cockpit |
+
+To match a different institution, declare `:root` **after** these imports and
+override the four brand anchors. For pale primary fills, set
+`--campus-on-primary` to a contrasting dark foreground. Review contrast on
+the real gradient and filled controls. Keep the soft fill, readable status ink,
+and chart colors separate.
 
 ```css
 :root {
@@ -42,14 +61,14 @@ To adapt to a custom institution brand color (e.g. crimson, forest green, or dee
 }
 ```
 
-## 2. Portal Alternating-Band Shell (`<html data-campus-mode="web">`)
+## Portal Alternating-Band Shell (`<html data-campus-mode="web">`)
 
 Use full-width alternating bands (`bg-campus-surface` ↔ `bg-campus-band`) to establish clear visual rhythm without stacking boxes inside boxes:
 
 ```html
 <body class="bg-campus-surface font-campus-sans text-campus-ink">
   <!-- Hero Banner with Integrated Transparent Nav + Unified White Search Bar -->
-  <section class="bg-campus-banner text-white">
+  <section class="bg-campus-banner text-campus-on-banner">
     <header class="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-5">
       <!-- Brand + Nav + User/Login -->
     </header>
@@ -85,12 +104,12 @@ Use full-width alternating bands (`bg-campus-surface` ↔ `bg-campus-band`) to e
 </body>
 ```
 
-## 3. Web Sidebar Workspace Shell (`<html data-campus-mode="web">`)
+## Admin Sidebar Workspace Shell (`<html data-campus-mode="web">`)
 
 ```html
 <body class="bg-campus-atmosphere font-campus-sans text-campus-ink">
   <div class="flex min-h-screen">
-    <aside class="w-[200px] shrink-0 bg-campus-sidebar text-white shadow-campus-nav transition-all">
+    <aside class="w-[200px] shrink-0 bg-campus-sidebar text-campus-on-banner shadow-campus-nav transition-all">
       <!-- Logo + Navigation -->
     </aside>
 
@@ -106,27 +125,37 @@ Use full-width alternating bands (`bg-campus-surface` ↔ `bg-campus-band`) to e
 </body>
 ```
 
-## 4. Mobile H5 Shell (`<html data-campus-mode="mobile">`)
+## Mobile service shortcuts
+
+Use a stacked page shell and a search/list for results. Let the shortcut group
+use two columns at narrow widths and three when its labels fit. Keep frequently
+used entries first and touch targets large. A long form still uses one column.
 
 ```html
-<body class="bg-campus-page font-campus-sans text-campus-ink">
-  <div class="mx-auto flex min-h-screen max-w-[750px] flex-col">
-    <header class="sticky top-0 z-10 flex h-[50px] items-center justify-between border-b border-campus-line bg-campus-surface px-4">
-      <!-- Mobile Title / Search -->
-    </header>
-
-    <main class="flex flex-1 flex-col gap-3 p-3">
-      <!-- Touch-friendly rounded-campus-md bg-campus-surface shadow-campus-card items -->
-    </main>
-
-    <footer class="border-t border-campus-line bg-campus-surface px-4 py-3 text-center text-xs text-campus-muted">
-      <!-- Institutional Footer / Tab Bar -->
-    </footer>
-  </div>
-</body>
+<nav aria-label="常用服务" class="grid grid-cols-2 gap-3 min-[360px]:grid-cols-3">
+  <a href="/services/room" class="flex min-h-12 items-center justify-center rounded-campus-md bg-campus-surface px-2 text-center text-campus-ink">空教室</a>
+  <a href="/services/calendar" class="flex min-h-12 items-center justify-center rounded-campus-md bg-campus-surface px-2 text-center text-campus-ink">校历查询</a>
+  <a href="/services/repair" class="flex min-h-12 items-center justify-center rounded-campus-md bg-campus-surface px-2 text-center text-campus-ink">报修服务</a>
+</nav>
 ```
 
-## 5. Binding UI Library Theme Tokens
+## Dark big screen
+
+Keep a large central view and aligned side panels when the user explicitly
+targets a large display. Use three fractional tracks instead of hard-coding
+1920 pixels into a general web dashboard. On narrow screens, reflow in
+reading order. Use chart colors for marks, labels for meaning, and a
+text alternative for key totals.
+
+```html
+<main class="grid grid-cols-1 gap-5 bg-campus-page p-5 text-campus-ink xl:grid-cols-[30.5fr_39fr_30.5fr]">
+  <section aria-label="概况" class="min-w-0 rounded-campus-md bg-campus-surface p-4">…</section>
+  <section aria-label="趋势总览" class="min-w-0 rounded-campus-md bg-campus-surface p-4">…</section>
+  <section aria-label="分项统计" class="min-w-0 rounded-campus-md bg-campus-surface p-4">…</section>
+</main>
+```
+
+## Component library integration UI Library Theme Tokens
 
 When a UI component library is installed (for example Element Plus, Ant Design / Antdv Next, Naive UI, or Arco Design), map its theme tokens to `--campus-*` variables instead of overriding internal component styles:
 
@@ -141,4 +170,4 @@ When a UI component library is installed (for example Element Plus, Ant Design /
 }
 ```
 
-For JS config providers (such as Ant Design / Antdv Next `ConfigProvider`), pass the active preset's primary hex (for example `#295abc` for `academic`, `#0056c1` for `institutional`, `#2563eb` for `slate`, or your custom institution hue), `borderRadius: 6`, and `fontFamily: 'var(--campus-font-sans)'`, then apply Tailwind v4 utilities (`bg-campus-atmosphere`, `bg-campus-band`, `shadow-campus-card`, `rounded-campus-md`, `gap-5`) for layout and surfaces.
+For a JS theme provider, resolve the active CSS token to the color format its API accepts, or use one shared application palette object. Keep updates in sync when the palette changes; do not hardcode a second copy of the preset.

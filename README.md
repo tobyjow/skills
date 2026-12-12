@@ -6,7 +6,7 @@
 
 | Skill | 入口 | 说明 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| `campus-design` | [SKILL.md](./campus-design/SKILL.md) | 面向高校与机构门户/后台的通用 UI 设计规范，分为 Web 与 Mobile 双模式，Tailwind CSS v4 优先且不绑定特定 UI 组件库。 | 高校/机构 Web 门户、后台管理系统、登录页、表单、大屏或 Mobile H5 页面开发与重构。 |
+| `campus-design` | [SKILL.md](./campus-design/SKILL.md) | 面向高校与机构门户/后台的通用 UI 设计规范，分为 Web 与 Mobile 双模式，保留现有组件库，提供 Tailwind CSS v4 与原生 CSS 两种接入方式。 | 高校/机构 Web 门户、后台管理系统、登录页、表单、大屏或 Mobile H5 页面开发与重构。 |
 | `skill-evals` | [SKILL.md](./skill-evals/SKILL.md) | Agent Skill 消融评测与回归校验工具，支持启用/不启用对比、盲评打包、结果汇总与失败归因。 | 评估某个 `SKILL.md` 是否真正改善结果、工具轨迹或成本（不用于编写业务测试）。 |
 | `vaxt-backend` | [SKILL.md](./vaxt-backend/SKILL.md) | `com.valcub:vaxt` 与 `vaxt-template`（Java 21 + Spring Boot 3.4.3）后端开发规范。 | 后端业务模块、DDL-First、MyBatis XML、双轨领域建模、权限与数据范围、国际化及测试。 |
 | `vaxt-web` | [SKILL.md](./vaxt-web/SKILL.md) | `vaxt-web`（Vue 3 + TypeScript + Vite + Tailwind CSS + Antdv Next）前端开发规范。 | 前端页面、布局、滚动条、API 服务、错误处理、认证会话、字典组件与 `pnpm run ci` 门禁。 |
@@ -92,7 +92,7 @@ cp -R /path/to/skills/campus-design /path/to/skills/skill-evals /path/to/skills/
 ./scripts/validate-skills.sh
 ```
 
-也可以使用 `skill-evals` 自带的零依赖 lint 工具对单个 Skill 进行检查（含 500 行预算与本地引用校验）：
+上面的仓库检查使用 Ruby 标准库解析 YAML，并检查相对链接。也可以使用 `skill-evals` 的零依赖 lint 做单项快速检查（500 行预算与本地引用校验，不替代 YAML 校验）：
 
 ```bash
 python3 skill-evals/scripts/uber_eval.py lint ./campus-design

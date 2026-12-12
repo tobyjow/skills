@@ -2,66 +2,54 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-errors=0
-validated=0
-
-for skill_dir in "$ROOT_DIR"/*; do
-  [ -d "$skill_dir" ] || continue
-  dir_name="$(basename "$skill_dir")"
-  case "$dir_name" in
-    scripts|.*) continue ;;
-  esac
-  validated=$((validated + 1))
-  skill_file="$skill_dir/SKILL.md"
-  if [ ! -f "$skill_file" ]; then
-    echo "ERROR: Missing SKILL.md in $skill_dir"
-    errors=$((errors + 1))
-    continue
-  fi
-
-  if ! awk 'NR==1 && $0=="---" {in_fm=1; next} in_fm && $0=="---" {found_end=1; exit} END {exit !found_end}' "$skill_file"; then
-    echo "ERROR: Invalid or missing YAML frontmatter in $skill_file"
-    errors=$((errors + 1))
-  fi
-
-  skill_name="$(awk '/^name:[[:space:]]*/ {sub(/^name:[[:space:]]*/, ""); gsub(/^["'\'']|["'\'']$/, ""); print; exit}' "$skill_file")"
-  if [[ ! "$skill_name" =~ ^[a-z0-9-]+$ ]]; then
-    echo "ERROR: Missing or invalid lowercase-hyphenated name in $skill_file"
-    errors=$((errors + 1))
-  elif [ "$skill_name" != "$dir_name" ]; then
-    echo "ERROR: Frontmatter name '$skill_name' does not match directory '$dir_name' in $skill_file"
-    errors=$((errors + 1))
-  fi
-
-  if ! grep -Eq '^description:' "$skill_file"; then
-    echo "ERROR: Missing description in $skill_file"
-    errors=$((errors + 1))
-  fi
-
-  while IFS= read -r raw_link; do
-    target="${raw_link#](}"
-    target="${target%)}"
-    target="${target%%#*}"
-    case "$target" in
-      ""|http://*|https://*|mailto:*) continue ;;
-    esac
-    if [ ! -e "$skill_dir/$target" ]; then
-      echo "ERROR: Broken relative link '$target' in $skill_file"
-      errors=$((errors + 1))
-    fi
-  done < <(grep -oE '\]\([^)]+\)' "$skill_file" || true)
-
-  echo "OK: $skill_file"
-done
-
-if [ "$validated" -eq 0 ]; then
-  echo "ERROR: No skill directories found under $ROOT_DIR"
+if ! command -v ruby >/dev/null; then
+  echo "ERROR: Ruby is required for YAML frontmatter validation." >&2
   exit 1
 fi
 
-if [ "$errors" -gt 0 ]; then
-  echo "Validation failed with $errors error(s)."
-  exit 1
-fi
+ruby - "$ROOT_DIR" <<'RUBY'
+require "yaml"
 
-echo "All $validated skills validated successfully."
+root = ARGV.fetch(0)
+dirs = Dir.glob(File.join(root, "*")).select { |dir| File.directory?(dir) && File.basename(dir) != "scripts" }
+abort "ERROR: No skill directories found under #{root}" if dirs.empty?
+
+errors = []
+dirs.each do |dir|
+  before = errors.length
+  name = File.basename(dir)
+  begin
+    text = File.read(File.join(dir, "SKILL.md"), encoding: "UTF-8")
+    parts = text.match(/\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\z)(.*)\z/m)
+    unless parts
+      errors << "#{name}: missing YAML frontmatter"
+      next
+    end
+
+    head = YAML.safe_load(parts[1])
+    if !head.is_a?(Hash)
+      errors << "#{name}: frontmatter must be a YAML mapping"
+    else
+      unless head["name"].is_a?(String) && head["name"].match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && head["name"] == name && name.length <= 64
+        errors << "#{name}: name must match the skill directory and be valid hyphen-case (64 characters max)"
+      end
+      desc = head["description"]
+      unless desc.is_a?(String) && !desc.strip.empty? && desc.length <= 1024
+        errors << "#{name}: description must be a nonempty YAML string (1024 characters max)"
+      end
+    end
+
+    parts[2].scan(/\]\(([^)]+)\)/).flatten.each do |target|
+      next if target.start_with?("https://", "http://", "mailto:", "#")
+      relative = target.split("#", 2).first
+      errors << "#{name}: broken relative link '#{target}'" unless File.exist?(File.join(dir, relative))
+    end
+    puts "OK: #{name}/SKILL.md" if errors.length == before
+  rescue Psych::Exception, Errno::ENOENT => e
+    errors << "#{name}: #{e.message}"
+  end
+end
+
+abort(errors.map { |e| "ERROR: #{e}" }.join("\n")) unless errors.empty?
+puts "All #{dirs.length} skills validated successfully."
+RUBY
