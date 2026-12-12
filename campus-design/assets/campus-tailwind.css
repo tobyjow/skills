@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Campus Design System - Tailwind CSS v4 Theme & Utilities
+   Import in your app's main CSS entry after `@import "tailwindcss";`
+   ========================================================================== */
+
+@import "./campus-tokens.css";
+
+@theme {
+  --color-campus-primary: var(--campus-primary);
+  --color-campus-hover: var(--campus-primary-hover);
+  --color-campus-light: var(--campus-primary-light);
+  --color-campus-primary-soft: var(--campus-primary-05);
+  --color-campus-primary-soft-hover: var(--campus-primary-10);
+  --color-campus-primary-ring: var(--campus-primary-15);
+  --color-campus-page: var(--campus-bg-page);
+  --color-campus-surface: var(--campus-bg-surface);
+  --color-campus-footer: var(--campus-bg-footer);
+  --color-campus-ink: var(--campus-text-primary);
+  --color-campus-secondary: var(--campus-text-secondary);
+  --color-campus-muted: var(--campus-text-muted);
+  --color-campus-border: var(--campus-border);
+  --color-campus-line: var(--campus-border-light);
+  --color-campus-success: var(--campus-success);
+  --color-campus-success-soft: var(--campus-success-soft);
+  --color-campus-warning: var(--campus-warning);
+  --color-campus-warning-soft: var(--campus-warning-soft);
+  --color-campus-danger: var(--campus-danger);
+  --color-campus-danger-soft: var(--campus-danger-soft);
+
+  --radius-campus-sm: 6px;
+  --radius-campus-md: 10px;
+  --radius-campus-lg: 16px;
+
+  --shadow-campus-card: var(--campus-shadow-card);
+  --shadow-campus-hover: var(--campus-shadow-hover);
+  --shadow-campus-nav: var(--campus-shadow-nav);
+
+  --font-campus-sans: var(--campus-font-sans);
+  --font-campus-num: var(--campus-font-num);
+}
+
+@utility bg-campus-sidebar {
+  background-image: var(--campus-grad-sidebar);
+}
+
+@utility bg-campus-banner {
+  background-image: var(--campus-grad-banner);
+}
+
+@utility bg-campus-banner-soft {
+  background-image: var(--campus-grad-banner-soft);
+}
+
+@utility bg-campus-subcard {
+  background-image: var(--campus-grad-subcard);
+}
+
+@utility bg-campus-atmosphere {
+  background: var(--campus-bg-atmosphere);
+}

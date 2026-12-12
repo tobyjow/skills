@@ -1,0 +1,22 @@
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+Icon?
+__MACOSX/
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python & Node caches
+__pycache__/
+*.py[cod]
+node_modules/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Evals"
+  short_description: "Evaluate agent skills with paired comparisons"
+  default_prompt: "Use $skill-evals to design or run a paired evaluation with and without a target skill."
